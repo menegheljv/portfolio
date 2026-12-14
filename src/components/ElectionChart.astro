@@ -1,0 +1,44 @@
+---
+// Resultado do grupo em cada eleição para prefeito de Alfredo Chaves, em % dos votos válidos.
+// Fonte: TSE (dashboards/data/eleicoes.csv do repositório the-metamorphosis-of-power).
+const elections = [
+  { year: 2004, group: 26.4, other: 66.9, won: false },
+  { year: 2008, group: 33.1, other: 66.9, won: false },
+  { year: 2012, group: 36.4, other: 63.6, won: false },
+  { year: 2016, group: 48.0, other: 52.0, won: false },
+  { year: 2020, group: 40.0, other: 56.4, won: false },
+  { year: 2024, group: 58.1, other: 31.9, won: true },
+];
+const langs = ['en', 'fr', 'pt', 'es', 'zh'];
+const num = (n: number, l: string) => (l === 'en' || l === 'zh' ? n.toFixed(1) : n.toFixed(1).replace('.', ','));
+const pct = (n: number, l: string) => num(n, l) + (l === 'fr' ? '\u00a0%' : '%');
+const readout = (e: (typeof elections)[number], l: string) => {
+  const g = pct(e.group, l), o = pct(e.other, l);
+  const t: Record<string, [string, string]> = {
+    en: [`won in the first round, ${g} to ${o}.`, `lost, ${g} to ${o}.`],
+    fr: [`victoire au premier tour, ${g} contre ${o}.`, `défaite, ${g} contre ${o}.`],
+    pt: [`vitória no primeiro turno, ${g} a ${o}.`, `derrota, ${g} a ${o}.`],
+    es: [`victoria en primera vuelta, ${g} a ${o}.`, `derrota, ${g} a ${o}.`],
+    zh: [`第一轮胜选，${g} 对 ${o}。`, `落败，${g} 对 ${o}。`],
+  };
+  return t[l][e.won ? 0 : 1];
+};
+---
+<div class="votes">
+  <p class="votes-title"><span data-l="en">Valid votes for the political group that won in 2024, election by election. Pick a&nbsp;year.</span><span data-l="fr">Votes valides du groupe politique vainqueur en 2024, élection par élection. Choisissez une&nbsp;année.</span><span data-l="pt">Votos válidos do grupo político que venceu em 2024, eleição por eleição. Escolha um&nbsp;ano.</span><span data-l="es">Votos válidos del grupo político que ganó en 2024, elección por elección. Elige un&nbsp;año.</span><span data-l="zh">2024 年胜选的政治团体在历次市长选举中的有效票得票率。请选择年份。</span></p>
+  <div class="votes-bars">
+    {elections.map((e) => (
+      <button type="button" class:list={['vote', { won: e.won }]} data-year={e.year} aria-pressed={String(e.won)}>
+        <span class="vote-pct">{langs.map((l) => <span data-l={l}>{pct(e.group, l)}</span>)}</span>
+        <span class="vote-bar" style={`height:${e.group * 2}px`}></span>
+        <span class="vote-year">{e.year}</span>
+      </button>
+    ))}
+  </div>
+  <div class="votes-readout" aria-live="polite">
+    {elections.map((e) => (
+      <p data-readout={e.year} hidden={!e.won}><b>{e.year}:</b> {langs.map((l) => <span data-l={l}>{readout(e, l)}</span>)}</p>
+    ))}
+  </div>
+  <p class="votes-source"><span data-l="en">Source: TSE</span><span data-l="fr">Source&nbsp;: TSE</span><span data-l="pt">Fonte: TSE</span><span data-l="es">Fuente: TSE</span><span data-l="zh">来源：TSE</span></p>
+</div>
