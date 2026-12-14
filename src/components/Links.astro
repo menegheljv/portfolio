@@ -1,0 +1,11 @@
+---
+import T from './T.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<p class="links">
+  <a class="cv resume-default" href={`${base}/assets/joao-victor-meneghel-resume.pdf`} target="_blank" rel="noopener"><T t={['Download resume', 'Télécharger le CV', 'Baixar currículo', 'Descargar currículum', '下载简历']} /></a>
+  <a class="cv resume-fr" lang="fr" href={`${base}/assets/joao-victor-meneghel-cv-fr.pdf`} target="_blank" rel="noopener">Télécharger le CV</a>
+  <a href="mailto:joaovictorpmeneghel@gmail.com"><T t={['Email', 'E-mail', 'E-mail', 'Correo', '电子邮件']} /></a>
+  <a href="https://linkedin.com/in/joaovictormeneghel" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="https://github.com/menegheljv" target="_blank" rel="noopener">GitHub</a>
+</p>
