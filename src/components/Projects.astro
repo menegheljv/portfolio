@@ -1,26 +1,25 @@
 ---
+import T from './T.astro';
 import ElectionChart from './ElectionChart.astro';
+const items = [
+  { url: 'https://checkstepflow.github.io/Check-Step-Flow/', title: 'Check Step Flow', chart: false,
+    text: ['An initiative I founded against misinformation, starting with online betting&nbsp;ads.', 'Une initiative que j’ai fondée contre la désinformation, à commencer par la publicité des paris en&nbsp;ligne.', 'Iniciativa que fundei contra a desinformação, começando pela publicidade de apostas&nbsp;online.', 'Iniciativa que fundé contra la desinformación, empezando por la publicidad de apuestas en&nbsp;línea.', '我创办的反虚假信息倡议，从网络博彩广告入手。'] },
+  { url: 'https://menegheljv.github.io/the-metamorphosis-of-power/', chart: true,
+    title: ['The Metamorphosis of Power', 'La Métamorphose du pouvoir', 'A Metamorfose do Poder', 'La Metamorfosis del Poder', '权力的蜕变'],
+    text: ['How 20 years of losses in Alfredo Chaves became a first-round win. Built with Python, Power BI and&nbsp;Tableau.', 'Comment 20 ans de défaites à Alfredo Chaves sont devenus une victoire au premier tour. Réalisé avec Python, Power BI et&nbsp;Tableau.', 'Como 20 anos de derrotas em Alfredo Chaves viraram uma vitória no primeiro turno. Feito com Python, Power BI e&nbsp;Tableau.', 'Cómo 20 años de derrotas en Alfredo Chaves se convirtieron en una victoria en primera vuelta. Hecho con Python, Power BI y&nbsp;Tableau.', '20 年的落败如何在 Alfredo Chaves 变成第一轮胜选。使用 Python、Power BI 与 Tableau 制作。'] },
+  { url: 'https://menegheljv.github.io/meneghelcreative/', title: 'Meneghel Creative', chart: false,
+    text: ['My studio for political communication, social media and event&nbsp;video.', 'Mon studio de communication politique, réseaux sociaux et vidéo&nbsp;d’événements.', 'Meu estúdio de comunicação política, redes sociais e vídeo de&nbsp;eventos.', 'Mi estudio de comunicación política, redes sociales y video de&nbsp;eventos.', '我的工作室：政治传播、社交媒体与活动视频。'] },
+];
 ---
   <section id="work">
-    <h2><span data-l="en">Selected work</span><span data-l="fr">Projets choisis</span><span data-l="pt">Projetos selecionados</span><span data-l="es">Proyectos seleccionados</span><span data-l="zh">精选项目</span></h2>
-    <div class="project-grid">
-    <article class="project featured">
-      <h3><a href="https://checkstepflow.github.io/Check-Step-Flow/" target="_blank" rel="noopener">Check Step Flow</a></h3>
-      <p class="meta"><span data-l="en">Media literacy · founder</span><span data-l="fr">Éducation aux médias · fondateur</span><span data-l="pt">Educação midiática · fundador</span><span data-l="es">Educación mediática · fundador</span><span data-l="zh">媒介素养 · 创始人</span></p>
-      <p><span data-l="en">An initiative against misinformation that I founded. Its first topic is online betting advertising: who profits when the algorithm recommends. Submitted to the UNESCO Global Youth Hackathon 2026, and selected among 80 initiatives in the Prêmio LED Globo 2027.</span><span data-l="fr">Une initiative contre la désinformation que j’ai fondée. Son premier thème est la publicité de paris en ligne&nbsp;: qui profite quand l’algorithme recommande. Soumise au Hackathon mondial des jeunes de l’UNESCO 2026, et sélectionnée parmi 80 initiatives au Prêmio LED Globo 2027.</span><span data-l="pt">Iniciativa contra a desinformação que eu fundei. O primeiro tema é a publicidade de apostas online: quem lucra quando o algoritmo recomenda. Inscrita no UNESCO Global Youth Hackathon 2026 e selecionada entre 80 iniciativas no Prêmio LED Globo 2027.</span><span data-l="es">Iniciativa contra la desinformación que fundé. El primer tema es la publicidad de apuestas en línea: quién gana cuando el algoritmo recomienda. Inscrita en el UNESCO Global Youth Hackathon 2026 y seleccionada entre 80 iniciativas del Prêmio LED Globo 2027.</span><span data-l="zh">我创办的一项反虚假信息倡议。首个主题是网络博彩广告：当算法推荐时，谁在获利。已报名参加 UNESCO Global Youth Hackathon 2026，并入选 Prêmio LED Globo 2027 的 80 项倡议之一。</span></p>
-    </article>
-    <article class="project wide with-chart">
-      <div>
-      <h3><a href="https://menegheljv.github.io/the-metamorphosis-of-power/" target="_blank" rel="noopener"><span data-l="en">The Metamorphosis of Power</span><span data-l="fr">La Métamorphose du pouvoir</span><span data-l="pt">A Metamorfose do Poder</span><span data-l="es">La Metamorfosis del Poder</span><span data-l="zh">权力的蜕变</span></a></h3>
-      <p class="meta"><span data-l="en">Election data case study · Python, pandas, SQLite, Power BI, Tableau</span><span data-l="fr">Étude de cas de données électorales · Python, pandas, SQLite, Power BI, Tableau</span><span data-l="pt">Estudo de caso com dados eleitorais · Python, pandas, SQLite, Power BI, Tableau</span><span data-l="es">Estudio de caso con datos electorales · Python, pandas, SQLite, Power BI, Tableau</span><span data-l="zh">选举数据案例研究 · Python、pandas、SQLite、Power BI、Tableau</span></p>
-      <p><span data-l="en">How 20 years of losses in Alfredo Chaves, ES became a first-round win. From TSE and IBGE public data to an interactive story with 27 charts, plus Power BI and Tableau&nbsp;dashboards.</span><span data-l="fr">Comment 20 ans de défaites à Alfredo Chaves (ES) sont devenus une victoire au premier tour. Des données publiques du TSE et de l’IBGE à une histoire interactive de 27 graphiques, avec des tableaux de bord Power BI et&nbsp;Tableau.</span><span data-l="pt">Como 20 anos de derrotas em Alfredo Chaves (ES) viraram uma vitória no primeiro turno. Dos dados públicos do TSE e do IBGE a uma narrativa interativa com 27 gráficos, mais painéis em Power BI e&nbsp;Tableau.</span><span data-l="es">Cómo 20 años de derrotas en Alfredo Chaves (ES) se convirtieron en una victoria en primera vuelta. De los datos públicos del TSE y del IBGE a una narrativa interactiva con 27 gráficos, más paneles en Power BI y&nbsp;Tableau.</span><span data-l="zh">20 年的落败如何在 Alfredo Chaves（ES）变成第一轮胜选。从 TSE 和 IBGE 的公开数据，到包含 27 张图表的交互式叙事，另附 Power BI 与 Tableau 仪表板。</span></p>
-      </div>
-      <ElectionChart />
-    </article>
-    <article class="project wide">
-      <h3><a href="https://menegheljv.github.io/meneghelcreative/" target="_blank" rel="noopener">Meneghel Creative</a></h3>
-      <p class="meta"><span data-l="en">Independent since 2021, company since 2026</span><span data-l="fr">Indépendant depuis 2021, entreprise depuis 2026</span><span data-l="pt">Autônomo desde 2021, empresa desde 2026</span><span data-l="es">Independiente desde 2021, empresa desde 2026</span><span data-l="zh">2021 年起独立执业，2026 年注册公司</span></p>
-      <p><span data-l="en">Political communication and social strategy, and since 2026 a small audiovisual line for private events.</span><span data-l="fr">Communication politique et stratégie sociale, et depuis 2026 une petite ligne audiovisuelle pour des événements privés.</span><span data-l="pt">Comunicação política e estratégia de redes sociais e, desde 2026, uma pequena operação audiovisual para eventos privados.</span><span data-l="es">Comunicación política y estrategia de redes sociales y, desde 2026, una pequeña operación audiovisual para eventos privados.</span><span data-l="zh">政治传播与社交媒体策略；自 2026 年起，增设面向私人活动的小型视听业务。</span></p>
-    </article>
+    <h2><T t={['Projects', 'Projets', 'Projetos', 'Proyectos', '项目']} /></h2>
+    <div class="list">
+      {items.map((p) => (
+        <article class="project">
+          <h3><a href={p.url} target="_blank" rel="noopener"><T t={p.title} /></a></h3>
+          <p><T t={p.text} /></p>
+          {p.chart && <ElectionChart />}
+        </article>
+      ))}
     </div>
   </section>

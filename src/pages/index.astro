@@ -101,32 +101,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       };
       votes.forEach((b) => b.addEventListener('click', () => pickYear(b.dataset.year)));
 
-      // experiência: filtro por tema
-      const rows = [...document.querySelectorAll('#experience .row')];
-      const filters = [...document.querySelectorAll('[data-filter]')];
-      const applyFilter = (theme) => {
-        filters.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === theme)));
-        rows.forEach((row) => {
-          const items = [...row.querySelectorAll('li')];
-          items.forEach((li) => { li.hidden = theme !== '' && !(li.dataset.theme || '').split(' ').includes(theme); });
-          row.hidden = items.every((li) => li.hidden);
-          row.classList.remove('first-shown');
-        });
-        rows.find((row) => !row.hidden)?.classList.add('first-shown');
-      };
-      filters.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
-      document.querySelector('.filter')?.removeAttribute('hidden');
-
       // números do topo: levam à linha que comprova cada um
       let pointedTimer;
       document.querySelectorAll('.stats a').forEach((a) => a.addEventListener('click', (ev) => {
         const target = document.getElementById(a.getAttribute('href').slice(1));
         if (!target) return;
         ev.preventDefault();
-        applyFilter('');
+        const box = target.closest('details');
+        if (box) box.open = true;
         document.querySelectorAll('.pointed').forEach((el) => el.classList.remove('pointed'));
         target.scrollIntoView();
-        target.focus({ preventScroll: true });
         target.classList.add('pointed');
         clearTimeout(pointedTimer);
         pointedTimer = setTimeout(() => target.classList.remove('pointed'), 4000);

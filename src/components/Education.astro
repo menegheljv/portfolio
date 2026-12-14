@@ -1,11 +1,29 @@
+---
+import T from './T.astro';
+const courses = [
+  ['Google Analytics', 'Google'],
+  ['Google Ads Search', 'Google'],
+  [['SEO and Content Marketing', 'SEO et marketing de contenu', 'SEO e Marketing de Conteúdo', 'SEO y Marketing de Contenidos', 'SEO 与内容营销'], 'Santander'],
+  [['Google Sheets and Excel', 'Google Sheets et Excel', 'Google Planilhas e Excel', 'Google Sheets y Excel', 'Google 表格与 Excel'], 'Ufes'],
+  [['Storytelling and Presentation Techniques', 'Storytelling et techniques de présentation', 'Storytelling e Técnicas de Apresentação', 'Storytelling y Técnicas de Presentación', '故事叙述与演示技巧'], 'FGV'],
+  [['4th Brazilian Congress of Public Communication', '4e Congrès brésilien de communication publique', '4º Congresso Brasileiro de Comunicação Pública', '4.º Congreso Brasileño de Comunicación Pública', '第 4 届巴西公共传播大会'], 'Compública'],
+  [['2030 Agenda and the SDGs', 'Agenda 2030 et ODD', 'Agenda 2030 e ODS', 'Agenda 2030 y ODS', '2030 年议程与可持续发展目标'], 'STJ/ILB'],
+  [['Public Procurement Governance', 'Gouvernance des marchés publics', 'Governança em Contratações Públicas', 'Gobernanza en Contrataciones Públicas', '公共采购治理'], 'TCEES'],
+  [['Transparency and Public Governance Index', 'Indice de transparence et de gouvernance publique', 'Índice de Transparência e Governança Pública', 'Índice de Transparencia y Gobernanza Pública', '透明度与公共治理指数'], 'Transparência\u00a0Internacional'],
+];
+---
   <section id="education">
-    <h2><span data-l="en">Education</span><span data-l="fr">Formation</span><span data-l="pt">Formação</span><span data-l="es">Formación</span><span data-l="zh">学历</span></h2>
-    <div class="row">
-      <p class="when"><span data-l="en">2025 to 2028</span><span data-l="fr">2025 à 2028</span><span data-l="pt">2025 a 2028</span><span data-l="es">2025 a 2028</span><span data-l="zh">2025 至 2028</span></p>
-      <div><h3><span data-l="en">Advertising and Public Relations</span><span data-l="fr">Publicité et relations publiques</span><span data-l="pt">Publicidade e Propaganda</span><span data-l="es">Publicidad y Relaciones Públicas</span><span data-l="zh">广告与公共关系</span></h3><p><span data-l="en">Universidade Vila Velha (UVV), in progress.</span><span data-l="fr">Universidade Vila Velha (UVV), en cours.</span><span data-l="pt">Universidade Vila Velha (UVV), em andamento.</span><span data-l="es">Universidade Vila Velha (UVV), en curso.</span><span data-l="zh">Universidade Vila Velha (UVV)，在读。</span></p></div>
-    </div>
-    <div class="row">
-      <p class="when"><span data-l="en">2020 to 2023</span><span data-l="fr">2020 à 2023</span><span data-l="pt">2020 a 2023</span><span data-l="es">2020 a 2023</span><span data-l="zh">2020 至 2023</span></p>
-      <div><h3><span data-l="en">Technical Degree in Administration, with High School</span><span data-l="fr">Diplôme technique en administration, avec le lycée</span><span data-l="pt">Técnico em Administração integrado ao Ensino Médio</span><span data-l="es">Técnico en Administración integrado a la Enseñanza Media</span><span data-l="zh">行政管理技术专业（含高中课程）</span></h3><p><span data-l="en">Federal Institute of Espírito Santo (IFES).</span><span data-l="fr">Institut fédéral d’Espírito Santo (IFES).</span><span data-l="pt">Instituto Federal do Espírito Santo (IFES).</span><span data-l="es">Instituto Federal de Espírito Santo (IFES).</span><span data-l="zh">Instituto Federal do Espírito Santo (IFES)。</span></p></div>
+    <h2><T t={['Education', 'Formation', 'Formação', 'Formación', '学历']} /></h2>
+    <div class="list">
+      <div class="job"><h3><T t={['Advertising and Public Relations', 'Publicité et relations publiques', 'Publicidade e Propaganda', 'Publicidad y Relaciones Públicas', '广告与公共关系']} /></h3><span class="when"><T t={['2025 to 2028', '2025 à 2028', '2025 a 2028', '2025 a 2028', '2025 至 2028']} /></span><span class="key">Universidade Vila Velha&nbsp;(UVV)</span></div>
+      <div class="job"><h3><T t={['Technical Degree in Administration', 'Diplôme technique en administration', 'Técnico em Administração', 'Técnico en Administración', '行政管理技术专业']} /></h3><span class="when"><T t={['2020 to 2023', '2020 à 2023', '2020 a 2023', '2020 a 2023', '2020 至 2023']} /></span><span class="key">Instituto Federal do Espírito Santo&nbsp;(Ifes)</span></div>
+      <details class="job">
+        <summary>
+          <h3><T t={['Courses and certifications', 'Formations et certifications', 'Cursos e certificações', 'Cursos y certificaciones', '课程与认证']} /></h3>
+          <span class="when"><T t={['2025 to 2026', '2025 à 2026', '2025 a 2026', '2025 a 2026', '2025 至 2026']} /></span>
+          <span class="key"><T t={['Google Analytics, Google Ads and seven&nbsp;more.', 'Google Analytics, Google Ads et sept&nbsp;autres.', 'Google Analytics, Google Ads e mais&nbsp;sete.', 'Google Analytics, Google Ads y siete&nbsp;más.', 'Google Analytics、Google Ads 等九项。']} /></span>
+        </summary>
+        <ul>{courses.map(([n, org]) => <li><T t={n} />, {org}</li>)}</ul>
+      </details>
     </div>
   </section>

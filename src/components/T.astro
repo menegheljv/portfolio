@@ -1,0 +1,7 @@
+---
+// Um texto nos cinco idiomas, sempre na ordem: en, fr, pt, es, zh. Uma string só vale para todos.
+interface Props { t: string[] | string }
+const { t } = Astro.props;
+const langs = ['en', 'fr', 'pt', 'es', 'zh'];
+---
+{Array.isArray(t) ? langs.map((l, i) => <span data-l={l} set:html={t[i]} />) : <Fragment set:html={t} />}

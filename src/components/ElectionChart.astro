@@ -25,12 +25,12 @@ const readout = (e: (typeof elections)[number], l: string) => {
 };
 ---
 <div class="votes">
-  <p class="votes-title"><span data-l="en">Valid votes for the political group that won in 2024, election by election. Pick a&nbsp;year.</span><span data-l="fr">Votes valides du groupe politique vainqueur en 2024, élection par élection. Choisissez une&nbsp;année.</span><span data-l="pt">Votos válidos do grupo político que venceu em 2024, eleição por eleição. Escolha um&nbsp;ano.</span><span data-l="es">Votos válidos del grupo político que ganó en 2024, elección por elección. Elige un&nbsp;año.</span><span data-l="zh">2024 年胜选的政治团体在历次市长选举中的有效票得票率。请选择年份。</span></p>
+  <p class="votes-title"><span data-l="en">Votes for the group that won in&nbsp;2024</span><span data-l="fr">Votes du groupe vainqueur en&nbsp;2024</span><span data-l="pt">Votos do grupo que venceu em&nbsp;2024</span><span data-l="es">Votos del grupo que ganó en&nbsp;2024</span><span data-l="zh">2024 年胜选团体的历次得票率</span></p>
   <div class="votes-bars">
     {elections.map((e) => (
       <button type="button" class:list={['vote', { won: e.won }]} data-year={e.year} aria-pressed={String(e.won)}>
         <span class="vote-pct">{langs.map((l) => <span data-l={l}>{pct(e.group, l)}</span>)}</span>
-        <span class="vote-bar" style={`height:${e.group * 2}px`}></span>
+        <span class="vote-bar" style={`height:${e.group * 2.4}px`}></span>
         <span class="vote-year">{e.year}</span>
       </button>
     ))}
