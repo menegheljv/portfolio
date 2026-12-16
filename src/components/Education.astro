@@ -1,6 +1,8 @@
 ---
 import T from './T.astro';
 const courses = [
+  ['IBM Data Science Professional Certificate', 'IBM'],
+  ['IBM Data Analyst Professional Certificate', 'IBM'],
   ['Google Analytics', 'Google'],
   ['Google Ads Search', 'Google'],
   [['SEO and Content Marketing', 'SEO et marketing de contenu', 'SEO e Marketing de Conteúdo', 'SEO y Marketing de Contenidos', 'SEO 与内容营销'], 'Santander'],
@@ -21,7 +23,7 @@ const courses = [
         <summary>
           <h3><T t={['Courses and certifications', 'Formations et certifications', 'Cursos e certificações', 'Cursos y certificaciones', '课程与认证']} /></h3>
           <span class="when"><T t={['2025 to 2026', '2025 à 2026', '2025 a 2026', '2025 a 2026', '2025 至 2026']} /></span>
-          <span class="key"><T t={['Google Analytics, Google Ads and seven&nbsp;more.', 'Google Analytics, Google Ads et sept&nbsp;autres.', 'Google Analytics, Google Ads e mais&nbsp;sete.', 'Google Analytics, Google Ads y siete&nbsp;más.', 'Google Analytics、Google Ads 等九项。']} /></span>
+          <span class="key"><T t={['IBM Data Science, IBM Data Analyst and nine&nbsp;more.', 'IBM Data Science, IBM Data Analyst et neuf&nbsp;autres.', 'IBM Data Science, IBM Data Analyst e mais&nbsp;nove.', 'IBM Data Science, IBM Data Analyst y nueve&nbsp;más.', 'IBM Data Science、IBM Data Analyst 等十一项。']} /></span>
         </summary>
         <ul>{courses.map(([n, org]) => <li><T t={n} />, {org}</li>)}</ul>
       </details>
